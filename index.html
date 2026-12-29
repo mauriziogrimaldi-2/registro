@@ -1,0 +1,27 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval';style-src 'unsafe-inline';img-src 'self' data: blob:">
+<meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png">
+<title>Registro di classe</title>
+<style>
+:root{--bg:#f3f5f8;--c:#fff;--t:#172033;--m:#5d687c;--l:#d8dee8;--blu:#1d4e9e;--a:#b3261e;--r:#9a6200;--u:#6b3fa0;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#121722;--c:#1b2231;--t:#eef1f7;--m:#a5afc3;--l:#323c52;--blu:#3d74cf;--a:#ff8a80;--r:#f0b85a;--u:#c3a0f0}}
+body{margin:0;background:var(--bg);color:var(--t);font:16px system-ui,sans-serif;padding:env(safe-area-inset-top) 14px calc(30px + env(safe-area-inset-bottom))}
+main{max-width:640px;margin:auto}h1{font-size:1.5rem;margin:16px 0 2px}p{color:var(--m);margin:4px 0 12px}
+button,select,input,.f{font:inherit;padding:11px 13px;border-radius:8px;border:1px solid var(--l);background:var(--c);color:var(--t);margin:0 6px 8px 0;display:inline-block}
+.p{background:var(--blu);color:#fff;border-color:var(--blu)}
+video{width:100%;border-radius:10px;background:#000}#msg{min-height:1.4em;font-weight:600}
+li{list-style:none;background:var(--c);border-bottom:1px solid var(--l);padding:11px}ul{padding:0}
+li small{display:block;color:var(--m)}.A small{color:var(--a)}.R small{color:var(--r)}.U small{color:var(--u)}[hidden]{display:none!important}
+</style></head><body><main>
+<h1 id="cl">Registro di classe</h1><p id="day"></p>
+<select id="sel" aria-label="Classe"></select>
+<label class="f">Importa elenchi (PDF o CSV)<input id="pdf" type="file" accept=".pdf,.csv,application/pdf,text/csv" multiple hidden></label>
+<button class="p" id="cam">Avvia scansione</button>
+<video id="v" playsinline muted hidden></video><p id="msg" aria-live="polite"></p>
+<p id="sum"></p><ul id="list"></ul>
+<label class="f">Giorno <input type="date" id="date"></label>
+<button id="csv">Esporta per Excel</button><button id="del">Cancella tutti i dati</button>
+<details><summary>Privacy (Reg. UE 2016/679)</summary><p>Nomi e presenze restano solo nella memoria di questo dispositivo: nessun invio, nessun server, nessun tracciamento. Le immagini della fotocamera non vengono salvate. Le date di nascita non vengono conservate. Le registrazioni più vecchie di 30 giorni sono eliminate all’apertura. Proteggi il telefono con codice o biometria. Il file esportato contiene dati di minori: conservalo solo dove autorizzato dalla scuola. Titolare del trattamento è l’Istituto.</p></details>
+</main>
+<script src="pdf.min.js"></script><script src="zxing.js"></script><script src="box.js"></script><script src="app.js"></script></body></html>
